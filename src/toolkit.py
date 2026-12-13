@@ -227,19 +227,15 @@ def evaluate_model(model, X, y, k=5, random_state=42):
 # EJERCICIO 5: Reduccion de dimensionalidad y visualizacion 2D
 # ==============================================================================
 def explore_2d(X, labels=None, random_state=42, save_path=None):
-    ##
-    Proyecta una matriz numerica a 2 dimensiones utilizando PCA, Kernel PCA (RBF)
-    y t-SNE, mostrando los tres graficos uno al lado del otro.
-
-    Parametros:
-        X: matriz numerica ya escalada (sin valores nulos).
-        labels: vector opcional de etiquetas o valores objetivo para colorear puntos.
-        random_state: semilla fija para reproducibilidad.
-        save_path: ruta opcional para guardar la figura.
-    Devuelve:
-        Tuple con (figura matplotlib, proporcion de varianza explicada por PCA).
-    ##
-
+    # Proyecta una matriz numerica a 2 dimensiones utilizando PCA, Kernel PCA (RBF)
+    # y t-SNE, mostrando los tres graficos uno al lado del otro.
+    # Parametros:
+    #   X: matriz numerica ya escalada (sin valores nulos).
+    #   labels: vector opcional de etiquetas o valores objetivo para colorear puntos.
+    #   random_state: semilla fija para reproducibilidad.
+    #   save_path: ruta opcional para guardar la figura.
+    # Devuelve:
+    #   Tuple con (figura matplotlib, proporcion de varianza explicada por PCA).
     pca = PCA(n_components=2, random_state=random_state)
     X_pca = pca.fit_transform(X)
     var_explicada = pca.explained_variance_ratio_.sum()
@@ -266,15 +262,18 @@ def explore_2d(X, labels=None, random_state=42, save_path=None):
             alpha=0.7,
             s=18
         )
-    ax.set_title(titulo)
-    ax.set_xlabel("Componente 1")
-    ax.set_ylabel("Componente 2")
-    if labels is not None:
-        plt.colorbar(scatter, ax=ax, fraction=0.046, pad=0.04)
-        plt.tight_layout()
+        ax.set_title(titulo)
+        ax.set_xlabel("Componente 1")
+        ax.set_ylabel("Componente 2")
+        if labels is not None:
+            plt.colorbar(scatter, ax=ax, fraction=0.046, pad=0.04)
+
+    plt.tight_layout()
     if save_path:
         fig.savefig(save_path, dpi=150)
-        return fig, var_explicada
+
+    return fig, var_explicada
+
 
 # ==============================================================================
 # EJERCICIO 6: Perfilado de clusters (Clustering)
