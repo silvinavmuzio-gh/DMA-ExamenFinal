@@ -15,20 +15,18 @@ from sklearn.metrics import silhouette_score
 # EJERCICIO 1: Curvas de aprendizaje (Redes Neuronales y capacidad)
 # ==============================================================================
 def plot_learning_curves(model, X, y, cv=5, scoring=None, save_path=None):
-    ##
-    Calcula y grafica las curvas de aprendizaje (entrenamiento vs. validacion)
-    a medida que aumenta el tamano de la muestra.
-        
-    Parametros:
-        model: estimador o Pipeline de scikit-learn.
-        X: matriz o DataFrame con variables predictoras.
-        y: vector o Serie con la variable objetivo.
-        cv: cantidad de particiones o validador cruzado.
-        scoring: metrica a evaluar (si es None, usa accuracy o R2 por defecto).
-        save_path: ruta opcional para guardar la imagen en disco.
-    Devuelve:
-        Figura de matplotlib con el grafico generado.
-    ##
+    # Calcula y grafica las curvas de aprendizaje (entrenamiento vs. validacion)
+    # a medida que aumenta el tamano de la muestra.
+    #    
+    #Parametros:
+    #    model: estimador o Pipeline de scikit-learn.
+    #    X: matriz o DataFrame con variables predictoras.
+    #    y: vector o Serie con la variable objetivo.
+    #    cv: cantidad de particiones o validador cruzado.
+    #    scoring: metrica a evaluar (si es None, usa accuracy o R2 por defecto).
+    #    save_path: ruta opcional para guardar la imagen en disco.
+    # Devuelve:
+    #    Figura de matplotlib con el grafico generado.
 
     if scoring is None:
         scoring = "accuracy" if is_classifier(model) else "r2"
@@ -72,17 +70,15 @@ def plot_learning_curves(model, X, y, cv=5, scoring=None, save_path=None):
 # EJERCICIO 2: Series temporales con LSTM (Arquitecturas profundas)
 # ==============================================================================
 def build_lstm_forecaster(window_size=12, units=32, random_state=42):
-    ##
-    Construye y compila una red LSTM sencilla para prediccion univariada de
-    series temporales a partir de una ventana deslizante.
+    # Construye y compila una red LSTM sencilla para prediccion univariada de
+    # series temporales a partir de una ventana deslizante.
 
-    Parametros:
-        window_size: cantidad de pasos previos utilizados como entrada.
-        units: cantidad de unidades ocultas en la capa LSTM.
-        random_state: semilla para reproducibilidad de pesos iniciales.
-    Devuelve:
-        Modelo secuencial de Keras compilado listo para entrenar.
-    ##
+    # Parametros:
+    #    window_size: cantidad de pasos previos utilizados como entrada.
+    #    units: cantidad de unidades ocultas en la capa LSTM.
+    #    random_state: semilla para reproducibilidad de pesos iniciales.
+    # Devuelve:
+    #    Modelo secuencial de Keras compilado listo para entrenar.
 
     import tensorflow as tf
     from tensorflow.keras.models import Sequential
@@ -98,25 +94,22 @@ def build_lstm_forecaster(window_size=12, units=32, random_state=42):
     model.compile(optimizer="adam", loss="mse")
     return model
 
-
 # ==============================================================================
 # EJERCICIO 3: Fronteras de decision y vectores soporte (SVM)
 # ==============================================================================
 def plot_svm_boundaries(X, y, configs=None, random_state=42, save_path=None):
-    ##
-    Entrena modelos SVM con distintas configuraciones de kernel, C y gamma
-    sobre un dataset bidimensional y grafica sus fronteras de decision
-    destacando los vectores soporte.
+    # Entrena modelos SVM con distintas configuraciones de kernel, C y gamma
+    # sobre un dataset bidimensional y grafica sus fronteras de decision
+    # destacando los vectores soporte.
 
-    Parametros:
-        X: matriz o DataFrame de 2 variables (2 columnas).
-        y: vector con las etiquetas de clase.
-        configs: lista de diccionarios con parametros para SVC (kernel, C, gamma).
-        random_state: semilla fija para reproducibilidad.
-        save_path: ruta opcional para guardar la figura resultante.
-    Devuelve:
-        Figura de matplotlib con la grilla de fronteras de decision.
-    ##
+    # Parametros:
+    #    X: matriz o DataFrame de 2 variables (2 columnas).
+    #    y: vector con las etiquetas de clase.
+    #    configs: lista de diccionarios con parametros para SVC (kernel, C, gamma).
+    #    random_state: semilla fija para reproducibilidad.
+    #    save_path: ruta opcional para guardar la figura resultante.
+    # Devuelve:
+    #    Figura de matplotlib con la grilla de fronteras de decision.
 
     X_arr = np.asarray(X)
     if X_arr.shape[1] != 2:
@@ -177,19 +170,17 @@ def plot_svm_boundaries(X, y, configs=None, random_state=42, save_path=None):
 # EJERCICIO 4: Validacion cruzada con k-fold (Statistical Learning Theory)
 # ==============================================================================
 def evaluate_model(model, X, y, k=5, random_state=42):
-    ##
-    Evalua un modelo o Pipeline mediante validacion cruzada de k particiones
-    y devuelve una tabla con la media y el desvio estandar de cada metrica.
+    # Evalua un modelo o Pipeline mediante validacion cruzada de k particiones
+    # y devuelve una tabla con la media y el desvio estandar de cada metrica.
 
-    Parametros:
-        model: estimador o Pipeline de scikit-learn.
-        X: variables predictoras.
-        y: variable objetivo.
-        k: numero de folds para la validacion cruzada.
-        random_state: semilla para reproducibilidad en las particiones.
-    Devuelve:
-        DataFrame con media y desvio estandar de las metricas evaluadas.
-    ##
+    # Parametros:
+    #    model: estimador o Pipeline de scikit-learn.
+    #    X: variables predictoras.
+    #    y: variable objetivo.
+    #    k: numero de folds para la validacion cruzada.
+    #    random_state: semilla para reproducibilidad en las particiones.
+    # Devuelve:
+    #    DataFrame con media y desvio estandar de las metricas evaluadas.
 
     if is_classifier(model):
         cv = StratifiedKFold(n_splits=k, shuffle=True, random_state=random_state)
@@ -447,6 +438,7 @@ def fit_survival_analysis(df, duration_col, event_col, group_col, cox_covariates
     #   save_path: ruta opcional para guardar el grafico de Kaplan-Meier.
     # Devuelve:
     #   Tuple con (figura matplotlib de Kaplan-Meier, tabla de hazard ratios de Cox o None).
+    
     from lifelines import KaplanMeierFitter, CoxPHFitter
 
     fig, ax = plt.subplots(figsize=(8, 5))
