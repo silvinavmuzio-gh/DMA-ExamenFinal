@@ -15,10 +15,10 @@ from sklearn.metrics import silhouette_score
 # EJERCICIO 1: Curvas de aprendizaje (Redes Neuronales y capacidad)
 # ==============================================================================
 def plot_learning_curves(model, X, y, cv=5, scoring=None, save_path=None):
-    """
+    ##
     Calcula y grafica las curvas de aprendizaje (entrenamiento vs. validacion)
     a medida que aumenta el tamano de la muestra.
-
+        
     Parametros:
         model: estimador o Pipeline de scikit-learn.
         X: matriz o DataFrame con variables predictoras.
@@ -28,7 +28,8 @@ def plot_learning_curves(model, X, y, cv=5, scoring=None, save_path=None):
         save_path: ruta opcional para guardar la imagen en disco.
     Devuelve:
         Figura de matplotlib con el grafico generado.
-    """
+    ##
+
     if scoring is None:
         scoring = "accuracy" if is_classifier(model) else "r2"
 
@@ -71,7 +72,7 @@ def plot_learning_curves(model, X, y, cv=5, scoring=None, save_path=None):
 # EJERCICIO 2: Series temporales con LSTM (Arquitecturas profundas)
 # ==============================================================================
 def build_lstm_forecaster(window_size=12, units=32, random_state=42):
-    """
+    ##
     Construye y compila una red LSTM sencilla para prediccion univariada de
     series temporales a partir de una ventana deslizante.
 
@@ -81,7 +82,8 @@ def build_lstm_forecaster(window_size=12, units=32, random_state=42):
         random_state: semilla para reproducibilidad de pesos iniciales.
     Devuelve:
         Modelo secuencial de Keras compilado listo para entrenar.
-    """
+    ##
+
     import tensorflow as tf
     from tensorflow.keras.models import Sequential
     from tensorflow.keras.layers import Input, LSTM, Dense
@@ -101,7 +103,7 @@ def build_lstm_forecaster(window_size=12, units=32, random_state=42):
 # EJERCICIO 3: Fronteras de decision y vectores soporte (SVM)
 # ==============================================================================
 def plot_svm_boundaries(X, y, configs=None, random_state=42, save_path=None):
-    """
+    ##
     Entrena modelos SVM con distintas configuraciones de kernel, C y gamma
     sobre un dataset bidimensional y grafica sus fronteras de decision
     destacando los vectores soporte.
@@ -114,7 +116,8 @@ def plot_svm_boundaries(X, y, configs=None, random_state=42, save_path=None):
         save_path: ruta opcional para guardar la figura resultante.
     Devuelve:
         Figura de matplotlib con la grilla de fronteras de decision.
-    """
+    ##
+
     X_arr = np.asarray(X)
     if X_arr.shape[1] != 2:
         raise ValueError("X debe tener exactamente 2 columnas para graficar la frontera en 2D.")
@@ -174,7 +177,7 @@ def plot_svm_boundaries(X, y, configs=None, random_state=42, save_path=None):
 # EJERCICIO 4: Validacion cruzada con k-fold (Statistical Learning Theory)
 # ==============================================================================
 def evaluate_model(model, X, y, k=5, random_state=42):
-    """
+    ##
     Evalua un modelo o Pipeline mediante validacion cruzada de k particiones
     y devuelve una tabla con la media y el desvio estandar de cada metrica.
 
@@ -186,7 +189,8 @@ def evaluate_model(model, X, y, k=5, random_state=42):
         random_state: semilla para reproducibilidad en las particiones.
     Devuelve:
         DataFrame con media y desvio estandar de las metricas evaluadas.
-    """
+    ##
+
     if is_classifier(model):
         cv = StratifiedKFold(n_splits=k, shuffle=True, random_state=random_state)
         scoring = {
@@ -223,7 +227,7 @@ def evaluate_model(model, X, y, k=5, random_state=42):
 # EJERCICIO 5: Reduccion de dimensionalidad y visualizacion 2D
 # ==============================================================================
 def explore_2d(X, labels=None, random_state=42, save_path=None):
-    """
+    ##
     Proyecta una matriz numerica a 2 dimensiones utilizando PCA, Kernel PCA (RBF)
     y t-SNE, mostrando los tres graficos uno al lado del otro.
 
@@ -234,7 +238,8 @@ def explore_2d(X, labels=None, random_state=42, save_path=None):
         save_path: ruta opcional para guardar la figura.
     Devuelve:
         Tuple con (figura matplotlib, proporcion de varianza explicada por PCA).
-    """
+    ##
+
     pca = PCA(n_components=2, random_state=random_state)
     X_pca = pca.fit_transform(X)
     var_explicada = pca.explained_variance_ratio_.sum()
@@ -265,219 +270,216 @@ def explore_2d(X, labels=None, random_state=42, save_path=None):
     ax.set_xlabel("Componente 1")
     ax.set_ylabel("Componente 2")
     if labels is not None:
-    plt.colorbar(scatter, ax=ax, fraction=0.046, pad=0.04)
-    plt.tight_layout()
+        plt.colorbar(scatter, ax=ax, fraction=0.046, pad=0.04)
+        plt.tight_layout()
     if save_path:
-    fig.savefig(save_path, dpi=150)
-    return fig, var_explicada
+        fig.savefig(save_path, dpi=150)
+        return fig, var_explicada
 
-
-==============================================================================
-
-
-EJERCICIO 6: Perfilado de clusters (Clustering)
-
-
-==============================================================================
-
+# ==============================================================================
+# EJERCICIO 6: Perfilado de clusters (Clustering)
+# ==============================================================================
 def profile_clusters(X, labels):
-    """
-    Genera perfiles descriptivos de clusters sobre los datos en escala original.
-    Parametros:
-    X: DataFrame original sin escalar.
-    labels: etiquetas de cluster asignadas a cada fila.
-    Devuelve:
-    Tuple con (tabla de promedios, tabla de desvio porcentual vs media global, silueta).
-    """
+    # Genera perfiles descriptivos de clusters sobre los datos en escala original.
+    # Parametros:
+    #   X: DataFrame original sin escalar.
+    #   labels: etiquetas de cluster asignadas a cada fila.
+    # Devuelve:
+    #   Tuple con (tabla de promedios, tabla de desvio porcentual vs media global, silueta).
     df = X.copy()
     df["Cluster"] = labels
+
     promedios = df.groupby("Cluster").mean()
     conteo = df.groupby("Cluster").size().rename("Cantidad_Registros")
     tabla_promedios = pd.concat([conteo, promedios], axis=1)
+
     media_global = X.mean()
     desvio_pct = ((promedios - media_global) / media_global * 100).round(1)
     silueta = round(float(silhouette_score(X, labels)), 4)
+
     return tabla_promedios, desvio_pct, silueta
 
-
-==============================================================================
-
-
-EJERCICIO 7: Interpretabilidad por permutacion (Metodos de ensamble)
-
-
-==============================================================================
-
+# ==============================================================================
+# EJERCICIO 7: Interpretabilidad por permutacion (Metodos de ensamble)
+# ==============================================================================
 def explain_model(model, X_test, y_test, top_n=12, random_state=42, save_path=None):
-    """
-    Calcula la importancia por permutacion sobre los datos de prueba y genera
-    un grafico de barras horizontal ordenado con las variables mas influyentes.
-    Parametros:
-    model: modelo o Pipeline entrenado.
-    X_test: DataFrame de prueba (variables originales sin transformar).
-    y_test: variable objetivo de prueba.
-    top_n: cantidad maxima de variables a mostrar en el grafico.
-    random_state: semilla para las permutaciones.
-    save_path: ruta opcional para guardar la imagen.
-    Devuelve:
-    Tuple con (figura matplotlib, DataFrame con importancias ordenadas).
-    """
-    resultado = permutation_importance(
-    model,
-    X_test,
-    y_test,
-    n_repeats=10,
-    random_state=random_state,
-    n_jobs=-1
-    )
+    # Calcula la importancia por permutacion sobre los datos de prueba y genera
+    # un grafico de barras horizontal ordenado con las variables mas influyentes.
+    # Parametros:
+    #   model: modelo o Pipeline entrenado.
+    #   X_test: DataFrame de prueba (variables originales sin transformar).
+    #   y_test: variable objetivo de prueba.
+    #   top_n: cantidad maxima de variables a mostrar en el grafico.
+    #   random_state: semilla para las permutaciones.
+    #   save_path: ruta opcional para guardar la imagen.
+    # Devuelve:
+    #   Tuple con (figura matplotlib, DataFrame con importancias ordenadas).
     
+    resultado = permutation_importance(
+            model,
+            X_test,
+            y_test,
+            n_repeats=10,
+            random_state=random_state,
+            n_jobs=-1
+        )
+     
     nombres = X_test.columns if hasattr(X_test, "columns") else [f"Var_{i}" for i in range(X_test.shape[1])]
+
     df_imp = pd.DataFrame({
-    "Variable": nombres,
-    "Importancia_Media": resultado.importances_mean,
-    "Desvio": resultado.importances_std
+        "Variable": nombres,
+        "Importancia_Media": resultado.importances_mean,
+        "Desvio": resultado.importances_std
     }).sort_values(by="Importancia_Media", ascending=False)
+
     top_df = df_imp.head(top_n).iloc[::-1]
+
     fig, ax = plt.subplots(figsize=(8, max(4, top_n * 0.4)))
     ax.barh(top_df["Variable"], top_df["Importancia_Media"], xerr=top_df["Desvio"], color="#2ca02c", alpha=0.85)
     ax.set_title(f"Importancia por permutacion (Top {len(top_df)} variables)")
     ax.set_xlabel("Caida media en el desempeno al permutar la variable")
     ax.grid(True, axis="x", linestyle="--", alpha=0.5)
     plt.tight_layout()
+
     if save_path:
-    fig.savefig(save_path, dpi=150)
+        fig.savefig(save_path, dpi=150)
+
     return fig, df_imp
 
-
-==============================================================================
-
-
-EJERCICIO 8: Seleccion de variables con Algoritmo Genetico Binario
-
-
-==============================================================================
-
+# ==============================================================================
+# EJERCICIO 8: Seleccion de variables con Algoritmo Genetico Binario
+# ==============================================================================
 def genetic_feature_selection(estimator, X, y, n_pop=16, n_gen=10, cx_prob=0.6, mut_prob=0.1, k=5, random_state=42):
-    """
-    Ejecuta un algoritmo genetico binario para seleccionar el subconjunto optimo
-    de variables evaluando cada individuo mediante validacion cruzada k-fold.
-    Parametros:
-    estimator: modelo base de scikit-learn a evaluar.
-    X: DataFrame con variables predictoras.
-    y: vector con la variable objetivo.
-    n_pop: tamano de la poblacion por generacion.
-    n_gen: cantidad de generaciones a evolucionar.
-    cx_prob: probabilidad de cruce entre dos padres.
-    mut_prob: probabilidad de mutacion por gen (bit flip).
-    k: numero de folds en la evaluacion de aptitud.
-    random_state: semilla para reproducibilidad.
-    Devuelve:
-    Diccionario con mejores columnas seleccionadas, mejor score e historial.
-    """
+    # Ejecuta un algoritmo genetico binario para seleccionar el subconjunto optimo
+    # de variables evaluando cada individuo mediante validacion cruzada k-fold.
+    # Parametros:
+    #   estimator: modelo base de scikit-learn a evaluar.
+    #   X: DataFrame con variables predictoras.
+    #   y: vector con la variable objetivo.
+    #   n_pop: tamano de la poblacion por generacion.
+    #   n_gen: cantidad de generaciones a evolucionar.
+    #   cx_prob: probabilidad de cruce entre dos padres.
+    #   mut_prob: probabilidad de mutacion por gen (bit flip).
+    #   k: numero de folds en la evaluacion de aptitud.
+    #   random_state: semilla para reproducibilidad.
+    # Devuelve:
+    #   Diccionario con mejores columnas seleccionadas, mejor score e historial.
     rng = np.random.default_rng(random_state)
     X_df = pd.DataFrame(X)
     n_features = X_df.shape[1]
     metrica_objetivo = "Accuracy" if is_classifier(estimator) else "R2"
-    # Poblacion inicial binaria asegurando al menos 1 variable activa por individuo
+
     poblacion = rng.integers(0, 2, size=(n_pop, n_features))
     for i in range(n_pop):
-    if poblacion[i].sum() == 0:
-    poblacion[i, rng.integers(0, n_features)] = 1
+        if poblacion[i].sum() == 0:
+            poblacion[i, rng.integers(0, n_features)] = 1
+
     cache_aptitud = {}
+
     def evaluar_individuo(ind):
-    clave = tuple(ind.tolist())
-    if clave in cache_aptitud:
-    return cache_aptitud[clave]
-    if ind.sum() == 0:
-    return -np.inf
-    cols_activas = X_df.columns[ind == 1]
-    tabla = evaluate_model(clone(estimator), X_df[cols_activas], y, k=k, random_state=random_state)
-    score = float(tabla.loc[tabla["Metrica"] == metrica_objetivo, "Media"].values[0])
-    cache_aptitud[clave] = score
-    return score
+        clave = tuple(ind.tolist())
+        if clave in cache_aptitud:
+            return cache_aptitud[clave]
+        if ind.sum() == 0:
+            return -np.inf
+
+        cols_activas = X_df.columns[ind == 1]
+        tabla = evaluate_model(clone(estimator), X_df[cols_activas], y, k=k, random_state=random_state)
+        score = float(tabla.loc[tabla["Metrica"] == metrica_objetivo, "Media"].values[0])
+        cache_aptitud[clave] = score
+        return score
+
     mejor_ind = None
     mejor_score = -np.inf
     historial = []
+
     for gen in range(n_gen):
-    aptitudes = np.array([evaluar_individuo(ind) for ind in poblacion])
-    idx_top = int(np.argmax(aptitudes))
-    if aptitudes[idx_top] > mejor_score:
-    mejor_score = aptitudes[idx_top]
-    mejor_ind = poblacion[idx_top].copy()
-    historial.append({"Generacion": gen + 1, "Mejor_Score": round(mejor_score, 4)})
-    # Seleccion por torneo binario
-    nueva_poblacion = [mejor_ind.copy()]  # Elitismo: conservamos al mejor individuo
-    while len(nueva_poblacion) < n_pop:
-    i1, i2 = rng.choice(n_pop, size=2, replace=False)
-    padre1 = poblacion[i1] if aptitudes[i1] >= aptitudes[i2] else poblacion[i2]
-    i3, i4 = rng.choice(n_pop, size=2, replace=False)
-    padre2 = poblacion[i3] if aptitudes[i3] >= aptitudes[i4] else poblacion[i4]
-    hijo = padre1.copy()
-    if rng.random() < cx_prob and n_features > 1:
-    punto = int(rng.integers(1, n_features))
-    hijo = np.concatenate([padre1[:punto], padre2[punto:]])
-    # Mutacion bit-flip
-    mascara_mut = rng.random(n_features) < mut_prob
-    hijo[mascara_mut] = 1 - hijo[mascara_mut]
-    if hijo.sum() == 0:
-    hijo[rng.integers(0, n_features)] = 1
-    nueva_poblacion.append(hijo)
-    poblacion = np.array(nueva_poblacion)
+        aptitudes = np.array([evaluar_individuo(ind) for ind in poblacion])
+
+        idx_top = int(np.argmax(aptitudes))
+        if aptitudes[idx_top] > mejor_score:
+            mejor_score = aptitudes[idx_top]
+            mejor_ind = poblacion[idx_top].copy()
+
+        historial.append({"Generacion": gen + 1, "Mejor_Score": round(mejor_score, 4)})
+
+        nueva_poblacion = [mejor_ind.copy()]
+        while len(nueva_poblacion) < n_pop:
+            i1, i2 = rng.choice(n_pop, size=2, replace=False)
+            padre1 = poblacion[i1] if aptitudes[i1] >= aptitudes[i2] else poblacion[i2]
+
+            i3, i4 = rng.choice(n_pop, size=2, replace=False)
+            padre2 = poblacion[i3] if aptitudes[i3] >= aptitudes[i4] else poblacion[i4]
+
+            hijo = padre1.copy()
+            if rng.random() < cx_prob and n_features > 1:
+                punto = int(rng.integers(1, n_features))
+                hijo = np.concatenate([padre1[:punto], padre2[punto:]])
+
+            mascara_mut = rng.random(n_features) < mut_prob
+            hijo[mascara_mut] = 1 - hijo[mascara_mut]
+            if hijo.sum() == 0:
+                hijo[rng.integers(0, n_features)] = 1
+
+            nueva_poblacion.append(hijo)
+
+        poblacion = np.array(nueva_poblacion)
+
     columnas_elegidas = X_df.columns[mejor_ind == 1].tolist()
     return {
-    "columnas_seleccionadas": columnas_elegidas,
-    "cantidad_variables": len(columnas_elegidas),
-    "mejor_score": round(mejor_score, 4),
-    "historial": pd.DataFrame(historial)
+        "columnas_seleccionadas": columnas_elegidas,
+        "cantidad_variables": len(columnas_elegidas),
+        "mejor_score": round(mejor_score, 4),
+        "historial": pd.DataFrame(historial)
     }
 
-
-==============================================================================
-
-
-EJERCICIO 9: Analisis de supervivencia (Kaplan-Meier y Regresion de Cox)
-
-
-==============================================================================
-
+# ==============================================================================
+# EJERCICIO 9: Analisis de supervivencia (Kaplan-Meier y Regresion de Cox)
+# ==============================================================================
 def fit_survival_analysis(df, duration_col, event_col, group_col, cox_covariates=None, save_path=None):
-    """
-    Ajusta curvas de supervivencia de Kaplan-Meier comparando grupos y entrena
-    un modelo de riesgos proporcionales de Cox para obtener hazard ratios.
-    Parametros:
-    df: DataFrame con los datos de duracion, evento y covariables.
-    duration_col: nombre de la columna de tiempo hasta el evento o censura.
-    event_col: nombre de la columna binaria de evento (1=ocurrio, 0=censurado).
-    group_col: columna categorica para estratificar las curvas Kaplan-Meier.
-    cox_covariates: lista opcional de columnas para ajustar el modelo de Cox.
-    save_path: ruta opcional para guardar el grafico de Kaplan-Meier.
-    Devuelve:
-    Tuple con (figura matplotlib de Kaplan-Meier, tabla de hazard ratios de Cox o None).
-    """
+    # Ajusta curvas de supervivencia de Kaplan-Meier comparando grupos y entrena
+    # un modelo de riesgos proporcionales de Cox para obtener hazard ratios.
+    # Parametros:
+    #   df: DataFrame con los datos de duracion, evento y covariables.
+    #   duration_col: nombre de la columna de tiempo hasta el evento o censura.
+    #   event_col: nombre de la columna binaria de evento (1=ocurrio, 0=censurado).
+    #   group_col: columna categorica para estratificar las curvas Kaplan-Meier.
+    #   cox_covariates: lista opcional de columnas para ajustar el modelo de Cox.
+    #   save_path: ruta opcional para guardar el grafico de Kaplan-Meier.
+    # Devuelve:
+    #   Tuple con (figura matplotlib de Kaplan-Meier, tabla de hazard ratios de Cox o None).
     from lifelines import KaplanMeierFitter, CoxPHFitter
+
     fig, ax = plt.subplots(figsize=(8, 5))
     kmf = KaplanMeierFitter()
+
     for grupo, datos_grupo in df.groupby(group_col):
-    kmf.fit(
-    durations=datos_grupo[duration_col],
-    event_observed=datos_grupo[event_col],
-    label=str(grupo)
-    )
-    kmf.plot_survival_function(ax=ax, ci_show=True)
+        kmf.fit(
+            durations=datos_grupo[duration_col],
+            event_observed=datos_grupo[event_col],
+            label=str(grupo)
+        )
+        kmf.plot_survival_function(ax=ax, ci_show=True)
+
     ax.set_title(f"Curvas de supervivencia Kaplan-Meier por {group_col}")
     ax.set_xlabel("Tiempo")
     ax.set_ylabel("Probabilidad de supervivencia estimada")
     ax.grid(True, linestyle="--", alpha=0.5)
     plt.tight_layout()
+
     if save_path:
-    fig.savefig(save_path, dpi=150)
+        fig.savefig(save_path, dpi=150)
+
     tabla_cox = None
     if cox_covariates:
-    cols_modelo = [duration_col, event_col] + list(cox_covariates)
-    df_cox = pd.get_dummies(df[cols_modelo].dropna(), drop_first=True)
-    cph = CoxPHFitter()
-    cph.fit(df_cox, duration_col=duration_col, event_col=event_col)
-    tabla_cox = cph.summary[["coef", "exp(coef)", "p"]].rename(
-    columns={"exp(coef)": "Hazard_Ratio"}
-    ).round(4)
+        cols_modelo = [duration_col, event_col] + list(cox_covariates)
+        df_cox = pd.get_dummies(df[cols_modelo].dropna(), drop_first=True)
+        cph = CoxPHFitter()
+        cph.fit(df_cox, duration_col=duration_col, event_col=event_col)
+        tabla_cox = cph.summary[["coef", "exp(coef)", "p"]].rename(
+            columns={"exp(coef)": "Hazard_Ratio"}
+        ).round(4)
+
     return fig, tabla_cox
+   
+   
